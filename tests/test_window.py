@@ -57,6 +57,13 @@ def wheel(target, steps=3):
         QApplication.processEvents()
 
 
+def test_pdf_fonts_do_not_depend_on_the_window(window):
+    from focuscan.report import pdf_document
+    document = pdf_document("<h1>Title</h1><p>Text</p>")
+    fonts = [document.defaultFont(), document.begin().begin().fragment().charFormat().font()]
+    assert all(f.pointSizeF() > 0 and f.pixelSize() == -1 for f in fonts)
+
+
 def test_scrolling_on_small_screen(window):
     w = window
     w.start_demo()

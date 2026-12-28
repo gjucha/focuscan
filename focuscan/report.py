@@ -189,15 +189,22 @@ def save_html(html: str, path: str) -> str:
     return path
 
 
+def pdf_document(html: str):
+    from PySide6.QtGui import QFont, QTextDocument
+    document = QTextDocument()
+    # The window font is set in pixels, which makes headings and page numbers tiny in a PDF.
+    document.setDefaultFont(QFont("Segoe UI", 11))
+    document.setHtml(html)
+    return document
+
+
 def save_pdf(html: str, path: str) -> str:
-    from PySide6.QtGui import QPageSize, QPdfWriter, QTextDocument
+    from PySide6.QtGui import QPageSize, QPdfWriter
     # QPdfWriter reports no errors, so write alongside and swap in the finished file.
     part = path + ".part"
     writer = QPdfWriter(part)
     writer.setPageSize(QPageSize(QPageSize.PageSizeId.A4))
-    document = QTextDocument()
-    document.setHtml(html)
-    document.print_(writer)
+    pdf_document(html).print_(writer)
     del writer  # closes the file
     if not os.path.isfile(part) or not os.path.getsize(part):
         raise OSError(t("Nie udało się zapisać PDF."))
