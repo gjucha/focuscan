@@ -374,7 +374,7 @@ class Window(QMainWindow):
         page = QWidget()
         layout = QVBoxLayout(page)
         self.report_kind = Select()
-        self.report_kind.addItems([t("Prosty"), t("Dla mechanika")])
+        self.report_kind.addItems([t("Prosty"), t("Pełny")])
         self.report_kind.setCurrentIndex(int(self.settings["advanced"]))
         self.report_kind.currentIndexChanged.connect(self._refresh_report)
         self.report_vin = QCheckBox(t("Ukryj VIN"))
@@ -751,7 +751,7 @@ class Window(QMainWindow):
                    t("Błędów nie udało się odczytać, więc nie ma czego zapisać w raporcie. "
                      "Sprawdź auto ponownie."), QMessageBox.Icon.Warning)
             return
-        path = self._write_report("html", report.build_html(scan, mechanic=True))
+        path = self._write_report("html", report.build_html(scan, full=True))
         if not path:
             self.say(t("Bez zapisanego raportu nie kasuję błędów."))
             return

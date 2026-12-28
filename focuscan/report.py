@@ -156,14 +156,14 @@ def body_html(scan, details: bool, hide_vin: bool = False, codes_first: bool = F
     return "".join(out)
 
 
-def build_html(scan, mechanic: bool = False, hide_vin: bool = False) -> str:
+def build_html(scan, full: bool = False, hide_vin: bool = False) -> str:
     title = t("Raport: Ford Focus mk3")
     out = [f"<h1>{title}</h1>"]
     if scan.demo:
         out.append("<p class='warn'>" + t("TRYB DEMO: dane są zmyślone, nie pochodzą z auta.")
                    + "</p>")
-    out.append(body_html(scan, mechanic, hide_vin))
-    if mechanic:
+    out.append(body_html(scan, full, hide_vin))
+    if full:
         out.append(f"<p class='muted'>{t('Kabel')}: {escape(scan.cable)}</p>")
     out.append("<p class='muted'>" + (t(
         "Moduł, który nie odpowiedział, nie został sprawdzony. Kod wskazuje obwód lub objaw, "

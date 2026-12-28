@@ -276,7 +276,7 @@ EN = {
     "Kabel": "Cable",
     "Rodzaj:": "Type:",
     "Prosty": "Simple",
-    "Dla mechanika": "For a mechanic",
+    "Pełny": "Full",
     "Ukryj VIN": "Hide VIN",
     "Zapisz HTML…": "Save HTML…",
     "Zapisz PDF…": "Save PDF…",

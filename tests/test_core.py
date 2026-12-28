@@ -183,7 +183,7 @@ def test_ford_codes():
 
 
 def test_report_and_csv(session, tmp_path):
-    html = report.build_html(session.scan(), mechanic=True, hide_vin=True)
+    html = report.build_html(session.scan(), full=True, hide_vin=True)
     assert DEMO_VIN not in html and "DEMO MODE" in html and "Conditions when" in html
     first = report.save_html(html, report.suggest_path(str(tmp_path), "r", "html"))
     assert report.suggest_path(str(tmp_path), "r", "html") != first
