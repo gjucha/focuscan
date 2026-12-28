@@ -1,0 +1,20 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Build output
+/build/
+/dist/
+*.spec
+*.exe
+
+# USB driver package, not ours to redistribute
+/drivers.zip
+
+# Reports, recordings and logs may contain a VIN
+focuscan_*.csv
+focuscan_*.html
+focuscan_*.pdf
+focuscan_*.txt
